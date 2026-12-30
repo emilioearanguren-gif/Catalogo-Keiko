@@ -173,15 +173,13 @@ document.getElementById("formPedido").addEventListener("submit", (ev) => {
     return;
   }
 
-  let rows = "<tr><th style='text-align:left;padding:6px 12px;border:1px solid #ccc;'>Producto</th>" +
-             "<th style='text-align:left;padding:6px 12px;border:1px solid #ccc;'>Cantidad</th></tr>";
+  let lista = "Pedido de " + cliente + [String.fromCharCode(13, 10)];
   for (const s of seleccionados) {
-    rows += "<tr><td style='padding:6px 12px;border:1px solid #ccc;'>" + s.nombre +
-            "</td><td style='padding:6px 12px;border:1px solid #ccc;'>" + s.cantidad + "</td></tr>";
+    lista += "- " + s.nombre + ": " + s.cantidad + [String.fromCharCode(13, 10)];
   }
 
   document.getElementById("fSubject").value = "pedido de " + cliente;
-  document.getElementById("fPedido").value = "<table>" + rows + "</table>";
+  document.getElementById("fPedido").value = lista;
 
   msg.className = "";
   msg.textContent = "Enviando pedido...";
